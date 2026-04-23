@@ -1,0 +1,43 @@
+{%load static%}
+<!DOCTYPE html>
+<html malg="pt-br"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Blog da Sophia</title>
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dit/css/bootstrap.mic.css">
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <h1>Blog da Sophia</h1>
+            <nav class="navbar navbar-light bg-light"> 
+                <a class="navbar-brand" href="#">
+                    <img src="{%static 'images/logo.png' %}" alt="Logo" width="300" height="100">
+                </a>
+            </nav>
+        </header>
+        <div class="container pb50">
+            <div class="row">
+                <div class="col-md-9 mb40">
+                    <article>
+                        {%if posts %}
+                            {% for post in posts %}
+                                <img class="img-thumbnail" src="{{post.photo.url}}" alt="{{post.titulo}}">
+                                <div class="post-content">
+                                    <h3>{{post.titulo}}</h3>
+                                    <p>{{post.conteudo}}</p>
+                                    <h4>{{post.autor}} - {{post.dataPublicacao}}</h4>
+                                </div>
+                            {%endfor%}
+                        {%endif%}
+                    </article>
+                </div>
+            </div>
+        </div>
+        <footer class="text-center">
+            <p>&copy; 2026 CEFET-MG - APlicações Web II</p>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+    </body>
+</html>
